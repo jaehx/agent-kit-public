@@ -55,5 +55,5 @@ When a query centers on a name you do not confidently recognize, or recognize fr
 맥락: src/orders/create.ts, src/orders/update.ts 에 같은 검증 코드가 있음. 테스트는 pnpm test:orders.
 범위: src/orders/ 안의 구조 정리. 공개 API 시그니처와 응답 형식은 바꾸지 않는다. 배포는 하지 않는다.
 완료 기준: pnpm test:orders 통과, 합친 함수 목록과 동작이 바뀐 곳(있다면) 전부를 변경 요약에 적는다.
-This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
+You are the owner and long-term maintainer of this codebase, and its design is up to you.
 ```

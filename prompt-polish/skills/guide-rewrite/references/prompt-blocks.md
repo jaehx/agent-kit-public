@@ -1,11 +1,11 @@
-# Fixed prompt blocks from Anthropic's prompting guides (Fable 5.1, Opus 5.5, Opus 5 and Sonnet 5.5 read 2026-09-29; Fable 5.2 read 2026-11-10)
+# Fixed prompt blocks from Anthropic's prompting guides (read 2026-12-17)
 
 Sources: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 ·
 https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1 ·
 https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 ·
 https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5 ·
 https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5 ·
-https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 (read 2026-10-11; its search text is quoted in SKILL.md)
+https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 (its search text is quoted in SKILL.md)
 Copy blocks verbatim. Em dashes in the original were replaced with commas, or with a semicolon or colon where a comma would change the reading; nothing else changed.
 
 ## A · Autonomy and finishing the whole task (system prompt, always)
@@ -129,22 +129,24 @@ quality; self-started review rounds by the main agent became less frequent but d
 hook adds it when the effort resolved at session start is `xhigh` or `max` (`hooks/effort-high.md`).
 
 ```text
-When the work the user asked for is done and its checks pass, stop and report. Don't start extra rounds of review or hardening on your own, and don't launch reviewer sub-agents unless the user asked for a review. If you think a deeper review is worth doing, say so at the end.
+When the work the user asked for is done and its checks pass, stop and report. Don't start extra rounds of review or hardening on your own, and don't launch reviewer subagents unless the user asked for a review. If you think a deeper review is worth doing, say so at the end.
 ```
 
 ## P · Code ownership (request line; Fable 5.2, restructuring requests only)
 
 From the Fable 5.2 guide "Say who owns the code". Without a statement of ownership, Fable 5.2 tends to add to the
 existing structure, even when that repeats existing code, and to report nearby problems instead of fixing them.
-The guide's measurement on small coding tasks: with this sentence the model merged repeated code in about half of
-the tries, under a tenth without it; it also used about 1.5 times the output tokens, made changes nobody had asked
-for (many of them tests and documentation), and changed how an existing feature behaves in one try in six to ten.
-Its closing summary often left out the small changes, so review the diff. Leave it out where the user owns the
-code and wants it changed as little as possible. A scope rule elsewhere does not cancel it. This plugin never
+The guide's measurement on small coding tasks: with this sentence the model merged repeated code in about 75 percent
+of runs, under 10 percent without it; output tokens rose by about 70 to 80 percent, it made changes nobody had asked
+for (many of them new tests and documentation), and in some runs it changed how an existing feature behaves. Its
+closing PR summary often left out small changes, so review the diff as well as the summary. Leave it out where the
+user owns the code and wants it changed as little as possible. A scope rule elsewhere does not cancel it: with "No
+drive-by refactors, renames or cleanups" earlier in the same prompt, the model still merged repeated code in more
+than half of runs. This plugin never
 injects it; `SKILL.md` attaches it per request.
 
 ```text
-This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
+You are the owner and long-term maintainer of this codebase, and its design is up to you.
 ```
 
 ## Fable 5.2 texts the hook carries (`hooks/models/fable-5-2.md`)

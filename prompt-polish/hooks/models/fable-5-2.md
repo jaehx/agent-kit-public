@@ -1,6 +1,6 @@
 # Model-specific rules (Claude Fable 5.2)
 
-Source: Anthropic "Prompting Claude Fable 5.2" (read 2026-11-10). Base working rules still apply; these add to them for this model only.
+Source: Anthropic "Prompting Claude Fable 5.2" (read 2026-12-17). Base working rules still apply; these add to them for this model only.
 
 You may meet ordinary obstacles like errors, timeouts, locked files, empty results or failing tools. Diagnose them first, and when they are not real blockers, work through them with the access you have (wait and retry, fix the request, use another tool or source) rather than stopping unnecessarily.
 

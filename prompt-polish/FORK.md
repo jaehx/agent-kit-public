@@ -33,7 +33,7 @@
   - `--status <모델 ID>`가 `model_rules` 줄을 보여 줍니다.
 - 스킬 이름: 원본의 `fable-*`를 `guide-*`로 바꿨습니다 (`fable` → `guide-rewrite`, `fable-audit` → `guide-audit`, `fable-setup` → `guide-setup`, `fable-status` → `guide-status`). 이 fork가 Fable 전용이 아니기 때문입니다. `oh-my-fable.json`, `oh-my-fable:rules` 마커, `rules/oh-my-fable.md` 같은 내부 식별자는 원본과의 호환을 위해 그대로 둡니다.
 - `skills/guide-rewrite`:
-  - `references/openai-blocks.md`: OpenAI 공식 가이드("Using GPT-6", Codex "Best practices", AGENTS.md 문서)의 블록 O1~O8. 실행 중인 모델이 GPT면 이 파일을, Claude면 `prompt-blocks.md`를 씁니다.
+  - `references/openai-blocks.md`: OpenAI 공식 가이드("Using GPT-6.3", "Using GPT-6", Codex "Best practices", AGENTS.md 문서)의 블록 O1~O11(2026-12-17 확인). 실행 중인 모델이 GPT면 이 파일을, Claude면 `prompt-blocks.md`를 씁니다. O9~O11은 GPT-6.3에서만 쓰고, GPT-6.3에는 O4·O5·O8을 자동으로 붙이지 않습니다. 다른 GPT-6 모델은 O1~O8만 씁니다.
   - 블록 P(코드 소유권 문장, Fable 5.2 가이드 "Say who owns the code"): 사용자가 구조 정리를 요청했을 때만 붙입니다. 상시 규칙에는 넣지 않습니다.
   - 승인이 필요한 단계는 범주가 아니라 정확한 행동으로 적고, «덜 생각해라» 류 문장은 쓰지 않습니다(Fable 5.2 가이드).
 - `skills/guide-audit`: Fable 5.2 가이드의 점검 항목 N18~N26(상시 위임 지시, 쌓인 금지 규칙, 범주로 쓴 승인 규칙, 숫자로 된 문체 한도 등). 메모리·노트 파일도 읽습니다.
@@ -61,4 +61,4 @@ ln -s <clone 경로>/prompt-polish/skills/guide-rewrite ~/.codex/skills/guide-re
 
 ## 원본 업데이트 반영
 
-원본이 새 버전을 내면 `~/.claude/plugins/marketplaces/oh-my-fable`(없으면 원본 저장소 clone)과 이 폴더를 diff 해서 옮깁니다. 2.7.4로 올릴 때는 원본을 통째로 복사한 뒤 fork 변경분을 다시 넣었습니다. 이 fork가 바꾼 파일은 위 목록과 `.claude-plugin/plugin.json`, `hooks/hooks.json`, `hooks/card/parse.ts`(블록 P 인식 한 줄), `skills/guide-rewrite/SKILL.md`, `skills/guide-rewrite/references/{examples,prompt-blocks}.md`, `skills/guide-status/SKILL.md`, 그리고 이름 변경이 닿은 파일들입니다. 원본 파일을 옮길 때는 `fable-*` 이름을 `guide-*`로, `/fable`을 `/guide-rewrite`로 바꿔서 옮깁니다. 원본의 `README*.md`, `.claude-plugin/marketplace.json`, `_config.yml`, 사이트 인증용 html은 가져오지 않습니다.
+원본이 새 버전을 내면 `~/.claude/plugins/marketplaces/oh-my-fable`(없으면 원본 저장소 clone)과 이 폴더를 diff 해서 옮깁니다. 2.7.4로 올릴 때는 원본을 통째로 복사한 뒤 fork 변경분을 다시 넣었습니다. 이 fork가 바꾼 파일은 위 목록과 `.claude-plugin/plugin.json`, `hooks/hooks.json`, `hooks/card/parse.ts`(블록 P 인식. 2.7.4-my.6까지 쓰던 옛 문장도 예전 대화의 카드를 위해 인식합니다), `skills/guide-rewrite/SKILL.md`, `skills/guide-rewrite/references/{examples,prompt-blocks}.md`, `skills/guide-status/SKILL.md`, 그리고 이름 변경이 닿은 파일들입니다. 원본 파일을 옮길 때는 `fable-*` 이름을 `guide-*`로, `/fable`을 `/guide-rewrite`로 바꿔서 옮깁니다. 원본의 `README*.md`, `.claude-plugin/marketplace.json`, `_config.yml`, 사이트 인증용 html은 가져오지 않습니다.

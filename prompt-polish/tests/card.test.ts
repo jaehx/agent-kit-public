@@ -144,6 +144,23 @@ test('reads fields written as list items and sets the guide line apart, as a rea
   }
 })
 
+test('sets the code ownership line apart, in its current wording and the one older conversations hold', async $ => {
+  for (const line of [
+    'You are the owner and long-term maintainer of this codebase, and its design is up to you.',
+    "This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.",
+  ]) {
+    const ui = await $.ui.mount({
+      plugin: PLUGIN,
+      surface: 'terminal',
+      component: 'AssistantMessage',
+      props: { text: ['```', '개선된 요청', '목표: 한 줄', '완료 기준: 두 줄', line, '```'].join('\n'), isFirstOfReply: true },
+    })
+
+    expect((await ui.find({ type: 'Text', text: line }))?.props).toMatchObject({ dimColor: true })
+    await ui.unmount()
+  }
+})
+
 test('reads a field name however a run decorates it: indented, as a list item, bold or as a heading', async $ => {
   const text = ['```', '개선된 요청', '  - 목표: 한 줄', '* **맥락**: 두 줄', '## 범위', '세 줄', '1. 완료 기준: 네 줄', '```'].join(
     '\n',

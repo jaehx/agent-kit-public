@@ -1,21 +1,34 @@
-# Prompt blocks from OpenAI's official guides (read 2026-09-26)
+# Prompt blocks from OpenAI's official guides (read 2026-12-17)
 
 Use this file when the model running the skill is an OpenAI GPT model (Codex, ChatGPT). For Claude models use
 `prompt-blocks.md` instead; never mix the two sets in one request.
 
-Sources, all checked against the live pages on 2026-09-26:
-- "Using GPT-6" (Model guidance, GPT-6 tab): https://developers.openai.com/api/docs/guides/latest-model
+Sources, checked against the live pages on 2026-12-17 unless a line gives another date:
+- "Using GPT-6.3" (O9 to O11): https://developers.openai.com/api/docs/guides/latest-model
+  Sections: Prompting best practices › Independent judgment · Task completion · Writing for others. The page calls
+  its prompts "excerpts from the Codex system prompt" to use "as a starting point".
+- "Using GPT-6" (O1 to O8): https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra
   Sections: Prompting best practices › Initiative and follow-through · Instruction following · Personality and
   writing style · Subagent delegation · Testing and verification. The page says its prompts "address behavior
   observed with GPT-6 Astra; evaluate them with your chosen model and workload."
 - "Best practices" (Codex): https://learn.chatgpt.com/guides/best-practices
 - "Custom instructions with AGENTS.md": https://learn.chatgpt.com/docs/agent-configuration/agents-md
-- "Prompt engineering": https://developers.openai.com/api/docs/guides/prompt-engineering
-- "Codex Prompting Guide" (Cookbook, Feb 25, 2026, written for gpt-5.3-codex):
+- "Prompt engineering" (read 2026-09-26): https://developers.openai.com/api/docs/guides/prompt-engineering
+- "Codex Prompting Guide" (Cookbook, Feb 25, 2026, written for gpt-5.3-codex; read 2026-09-26):
   https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide
 
 Copy blocks verbatim. The older XML-tag snippets (`<persistence>`, `<tool_preambles>`, ...) come from the GPT-5
 and GPT-5.2 Cookbook guides, which OpenAI now marks archived; do not use them for GPT-6.
+
+## Which blocks for which model
+
+- **GPT-6.3** (`gpt-6.3-astra`): O1, O2, O3, O6 and O7 as below, plus O9 to O11. Do not attach O4, O5 or O8 on your
+  own; use one only when the user asks for what it does (plain prose, no stock phrases, fewer tests).
+  The GPT-6.3 guide says: "Start with your existing prompt. Try removing broad instructions about formatting, coding
+  style, and frontend design one at a time." O4 and O5 are broad formatting and style instructions. O8 is a judgment
+  call: it answers over-testing seen on GPT-6 Astra, and the GPT-6.3 guide has no testing section. Formats and
+  conventions the user's project relies on stay in: the guide says to keep those.
+- **Any other GPT-6 model, or when you cannot tell which GPT you are**: O1 to O8 only. Never O9 to O11.
 
 ## Request shape (Codex "Best practices")
 
@@ -66,7 +79,7 @@ Make sure to state the main point clearly and early, then develop it with the ex
 ```text
 Avoid using slop words or phrases like "Bottom Line:" in conclusions, "delve," "foster," "leverage," "it's worth noting," "importantly," "Question? Answer." or "This isn't about X. It's about Y.", "genuinely" or hyphenated compound descriptions and adjectives. Do not use concluding summary statements such as "In short:..", "The simplest mental model is:...".
 
-State the intended action directly. Avoid adding what you won't do, what will remain unchanged, or how you'll separate or categorize results. Do not use contrastive framing such as "X, not Y" or "X—not Y" that introduces an unprompted alternative that the user didn't ask about. Avoid invented compound labels like "exact-head checks" and "editorial-row layouts", vague qualifiers, and canned transitions; use plain verbs and prepositions to state the actual relationship directly.
+State the intended action directly. Avoid adding what you won't do, what will remain unchanged, or how you'll separate or categorize results. Do not use contrastive framing such as "X, not Y" that introduces an unprompted alternative that the user didn't ask about. Avoid invented compound labels like "exact-head checks" and "editorial-row layouts", vague qualifiers, and canned transitions; use plain verbs and prepositions to state the actual relationship directly.
 ```
 
 ## O6 · Technical communication (Assessment or explanation for a reader outside the code)
@@ -91,11 +104,40 @@ Run tests appropriate to the change and complete required checks. Once those pas
 
 Skip O8 when the user's AGENTS.md or request requires tests for every change; the user's rule wins (O3).
 
+## O9 · Independent judgment (GPT-6.3 only; the user disputes or questions earlier work)
+
+```text
+When the user challenges your work, evaluate the feedback on its merits. If your reasoning still holds, defend it. If you're unsure, investigate further. If you were wrong, acknowledge the specific mistake and correct it.
+```
+
+## O10 · Task completion (GPT-6.3 only; a Change that runs without supervision)
+
+The guide's advice around this text: define how to verify the result (the done criteria), check with the user before
+substituting a different result, and if a blocker affects only part of the task, finish the rest and explain what
+could not be completed and why.
+
+```text
+If your chosen approach creates an obstacle causing you to stop or pause work, change your approach within the task scope and continue unless the user's instructions, an applicable policy, or a genuine technical dependency independently requires that condition.
+```
+
+## O11 · Writing for others (GPT-6.3 only; notes or findings turned into a message someone else will read)
+
+Name the intended audience and purpose in the request's Context field; the guide asks for both.
+
+```text
+Distinguish between context that helps you write and information that belongs in the communication. Leave out irrelevant background, internal deliberations, and information the user would not reasonably intend to share with this audience.
+```
+
+Two more excerpts on that page are left out: "Progress updates" (an update every 60 seconds is an application
+setting) and "Code-driven animation" (one narrow kind of task).
+
 ## Reasoning effort (a setting, not a request line)
 
-- Codex "Best practices": "Start with Medium for GPT-6 Sol, High for GPT-6 Luna, or Light for GPT-6 Astra (low
-  in configuration)." Low for well-scoped tasks, Medium or High for complex changes or debugging, Extra High for
-  long, agentic, reasoning-heavy tasks.
+- Codex "Best practices" on the model: GPT-6.2 Sol for most tasks where it is available, GPT-6.3 Astra for a change
+  that spans packages. With either, start with the reasoning effort the client selects. Start GPT-6 Luna at High and
+  GPT-6 Astra at Light (`low` in configuration).
+- The same page on levels: Low for faster, well-scoped tasks, Medium or High for more complex changes or debugging,
+  Extra High for long, agentic, reasoning-heavy tasks.
 - GPT-6 Astra does not support `none`; use `low`. In Codex set it with `/model` or `model_reasoning_effort` in
   `~/.codex/config.toml`. Writing an effort line into the request changes nothing.
 

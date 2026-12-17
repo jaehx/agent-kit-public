@@ -7,7 +7,7 @@ disable-model-invocation: true
 # guide-rewrite · guide-aligned request rewrite (per-request layer)
 
 Source: Anthropic docs "Prompting Claude Fable 5.2" (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2), "Prompting Claude Fable 5.1" (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1), "Prompting Claude Opus 5.5" (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), "Prompting Claude Sonnet 5.5" (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), "Prompting Claude Haiku 5.5" (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5) and "Prompting Claude Opus 5" (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5), which the Opus 5.5 guide names as its starting point.
-OpenAI: "Using GPT-6", Codex "Best practices" and related pages, listed at the top of `references/openai-blocks.md`.
+OpenAI: "Using GPT-6.3", "Using GPT-6", Codex "Best practices" and related pages, listed at the top of `references/openai-blocks.md`.
 Fixed guide blocks: `references/prompt-blocks.md` (Claude), `references/openai-blocks.md` (OpenAI GPT).
 Before/after samples: `references/examples.md`.
 The Claude blocks this skill attaches (F, G, H, J, P) are copied word for word under **Block texts** below, so no
@@ -18,7 +18,8 @@ Use the set that matches the model you are running on. You know your own model; 
 - **Claude** (Claude Code): `references/prompt-blocks.md`, and the rules below about the plugin hook apply.
 - **OpenAI GPT** (Codex, ChatGPT): `references/openai-blocks.md`. No plugin hook runs there, so nothing is
   pre-injected; attach only the O-blocks that Step 3 item 6 names for this request, and treat the user's
-  `AGENTS.md` as the always-on layer. The lettered Claude blocks (A to P) never go into a GPT request.
+  `AGENTS.md` as the always-on layer. O9 to O11 are for GPT-6.3 only; on any other GPT, or when you cannot tell
+  which one you are, stay with O1 to O8. The lettered Claude blocks (A to P) never go into a GPT request.
   `${CLAUDE_EFFORT}` in Step 3 is filled in only by Claude Code; skip that sentence when it shows unfilled.
 
 This skill handles the **per-request layer** only: the four fields every request needs, plus the guide
@@ -70,7 +71,7 @@ Write task-specific parts (goal, context, scope, done) in the user's language so
    GPT: effort is `/model` or `model_reasoning_effort` in Codex; see "Reasoning effort" in `openai-blocks.md`.
 6. **Conditional blocks** · Assessment → the "report findings, don't fix" sentence. Research/summary →
    the line `+ block J` (J is too long for the block; follow it while you write the answer). Research on Sonnet 5.5 (any effort) → instead of block **H**, its guide's own
-   search line, verbatim: `Use the search tool to check specifics that may have changed since your training, such as what is allowed, required or charged, even when you feel confident. For researched work such as a report or a comparison, gather current sources rather than writing from your training knowledge.` Research on Haiku 5.5 (any effort) → instead of block **H**, its guide's own search text, verbatim: `Your training data ends well before today's date. Records, office holders, prices, versions, rules and anything "latest" may have changed since then, so search for those before you answer, even when you feel sure. Facts that can't change need no search. When the answer depends on where the user is, put the user's country or region in the search query.` Writing → block **F** (short form). Code task → phrase checks as
+   search line, verbatim: `Use the search tool to check specifics that may have changed since your training, such as what is allowed, required, or charged, even when you feel confident. For researched work such as a report or a comparison, gather current sources rather than writing from your training knowledge.` Research on Haiku 5.5 (any effort) → instead of block **H**, its guide's own search text, verbatim: `Your training data ends well before today's date. Records, office holders, prices, versions, rules, and anything "latest" may have changed since then, so search for those before you answer, even when you feel sure. Facts that can't change need no search. When the answer depends on where the user is, put the user's country or region in the search query.` Writing → block **F** (short form). Code task → phrase checks as
    "Are there any bugs?" not "Does it compile?" (safeguard false positives). Change on Fable 5.2 where the user
    asked to restructure, consolidate or clean up code that is theirs to reshape (or asked you to build something
    new and keep building on it) → block **P**. Leave P out when the user wants the smallest possible change, and
@@ -79,6 +80,9 @@ Write task-specific parts (goal, context, scope, done) in the user's language so
    **O2**; small or reversible code change → **O8**; a skill or `AGENTS.md` rule pulling against the request →
    **O3**; Writing → **O4** (+ **O5** when needed); Assessment → the "report findings, don't fix" sentence,
    plus **O6** for a non-technical reader; parallel work the user asked to split → **O7**.
+   On GPT-6.3, keep that list except **O4**, **O5** and **O8**, which go in only when the user asks for what they do,
+   and add: the user disputes or questions earlier work → **O9**; Change that runs without supervision → **O10**;
+   Writing that someone other than the user will read → **O11**, with the audience and purpose in Context.
 
 **Claude: never attach blocks A, B, C, D, E, I, L, M, or N.** They are already active through the plugin hook (N only at
 `xhigh`/`max`, where the hook adds it).
@@ -129,7 +133,7 @@ Both outlets agree on the basics: the bridge closed on March 3 after inspectors 
 **P · Code ownership** (Fable 5.2 only; see item 6 for when):
 
 ```text
-This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
+You are the owner and long-term maintainer of this codebase, and its design is up to you.
 ```
 
 ## Step 4 · Show, then run

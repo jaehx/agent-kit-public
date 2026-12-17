@@ -20,8 +20,9 @@ const FIELD =
   /^(목표|맥락|배경|범위|완료 기준|완료기준|Goal|Context|Background|Scope|Done criteria|Done|目标|上下文|背景|范围|完成标准)\s*(?:[:：]\s*(.*))?$/i
 // A conditional line: one opened with `+`, or one of the English guide lines /guide-rewrite appends after the fields,
 // known by how it opens (skills/guide-rewrite/SKILL.md and references/prompt-blocks.md). The lines under it stay with it.
+// "This codebase is yours" is block P as 2.7.4-my.6 and earlier wrote it, kept so cards in older conversations still draw it.
 const EXTRA =
-  /^(?:\+\s*\S|Report your findings and stop|Exception: when the user is describing|Please remove all mannered prose|Mannered prose substitutes|Everything produced in one reply|When a query centers on a name|Use the search tool to check specifics|This codebase is yours|<example>)/
+  /^(?:\+\s*\S|Report your findings and stop|Exception: when the user is describing|Please remove all mannered prose|Mannered prose substitutes|Everything produced in one reply|When a query centers on a name|Use the search tool to check specifics|You are the owner and long-term maintainer|This codebase is yours|<example>)/
 
 /** A line's words without the marks that vary between runs: indentation, a list marker, a heading's #, bold around its start. */
 const plain = (line: string): string =>
